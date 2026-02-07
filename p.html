@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose Day ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.18);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        width: 100%;
+        max-width: 380px;
+        z-index: 2;
+        animation: slideIn 0.6s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 2em;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    p {
+        font-size: 1.05em;
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .btn-group {
+        margin-top: 25px;
+        position: relative;
+        height: auto;
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    .yes {
+        background: #fff;
+        color: #ff4f7a;
+        flex: 1;
+        min-width: 120px;
+        max-width: 150px;
+        position: relative;
+    }
+
+    .no {
+        background: rgba(255,255,255,0.35);
+        color: #fff;
+        flex: 1;
+        min-width: 120px;
+        max-width: 150px;
+        position: relative;
+    }
+
+    button:hover,
+    button:active {
+        transform: scale(1.08);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 1.15em;
+        animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .music-btn {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        font-size: 1.3em;
+        background: rgba(255,255,255,0.3);
+        color: white;
+        border: 2px solid rgba(255,255,255,0.5);
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .music-btn:hover {
+        background: rgba(255,255,255,0.5);
+        transform: scale(1.15);
+    }
+
+    .music-btn.playing {
+        background: rgba(100, 255, 150, 0.4);
+        animation: pulse 0.6s ease-out infinite;
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 4px 15px rgba(100, 255, 150, 0.4); }
+        50% { box-shadow: 0 4px 25px rgba(100, 255, 150, 0.6); }
+        100% { box-shadow: 0 4px 15px rgba(100, 255, 150, 0.4); }
+    }
+
+    /* ❤️ Hearts */
+    .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+    }
+
+    /* 🎉 Confetti */
+    .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: white;
+        animation: fall 3s linear infinite;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 480px) {
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 1.6em;
+            margin-bottom: 12px;
+        }
+
+        p {
+            font-size: 0.95em;
+            margin-bottom: 12px;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 0.95em;
+        }
+
+        .yes, .no {
+            min-width: 100px;
+            max-width: 140px;
+        }
+
+        .message {
+            font-size: 1em;
+        }
+
+        .music-btn {
+            width: 45px;
+            height: 45px;
+            font-size: 1.1em;
+            top: 10px;
+            right: 10px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .card {
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 1.4em;
+        }
+
+        p {
+            font-size: 0.9em;
+        }
+
+        button {
+            padding: 8px 20px;
+            font-size: 0.9em;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1>Happy Propose Day ❤️</h1>
+
+    <p>
+        <strong>Hey <span id="herName">Sajuti</span>,</strong><br>
+        You make my days brighter,<br>
+        my heart calmer,<br>
+        and my life better.
+    </p>
+
+    <p><strong>Will you be mine? 💌</strong></p>
+
+    <div class="btn-group" id="btnGroup">
+        <button class="yes" onclick="yesClicked()">YES 💖</button>
+        <button class="no" id="noBtn">NO 🙈</button>
+    </div>
+
+    <div id="response" class="message"></div>
+</div>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎶</button>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ✏️ CHANGE NAMES HERE */
+document.getElementById("Sajuti").innerText = "Sajuti";
+// You can also add your name inside message if you want
+
+function yesClicked() {
+    document.getElementById("response").innerHTML =
+        "🥹❤️ She said YES!<br>I promise to choose you—today and always.";
+
+    document.getElementById("btnGroup").style.display = "none";
+    launchConfetti();
+    document.body.style.animation = "heartBeat 0.5s";
+}
+
+/* NO button runs away 😏 */
+const noBtn = document.getElementById("noBtn");
+const group = document.getElementById("btnGroup");
+
+function moveNoButton() {
+    const x = Math.random() * (group.clientWidth - noBtn.offsetWidth);
+    const y = Math.random() * (group.clientHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNoButton();
+});
+
+/* ❤️ Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+/* 🎉 Confetti */
+function launchConfetti() {
+    for (let i = 0; i < 80; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.background = `hsl(${Math.random()*360},100%,70%)`;
+        conf.style.animationDuration = Math.random() * 2 + 2 + "s";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+}
+
+/* 🎶 Music Toggle */
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play().catch(err => console.log("Autoplay blocked:", err));
+        musicBtn.classList.add("playing");
+        musicBtn.textContent = "🎶";
+    } else {
+        music.pause();
+        musicBtn.classList.remove("playing");
+        musicBtn.textContent = "🎶";
+    }
+}
+</script>
+
+</body>
+</html>
